@@ -1,3 +1,5 @@
+![Python Primer: Let's build Wordle](banner.png)
+
 # C&P Primers: Python, Building Wordle
 
 In this primer, students build a working terminal version of Wordle in Python, one piece at a time. Each step adds a single new idea to a program that already works. By the end, they've used strings, functions, loops, dictionaries, sets, files and random choices, each for a real reason, and they have a game they can play and share.
