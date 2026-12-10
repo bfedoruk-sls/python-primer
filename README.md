@@ -1,150 +1,91 @@
-# Python Primer
+# C&P Primers: Python, Building Wordle
 
-A short, hands-on introduction to Python for students with no programming
-background. Nine small example files, each teaching one idea, that build
-toward a capstone project: a working command-line **Wordle**.
+In this primer, students build a working terminal version of Wordle in Python, one piece at a time. Each step adds a single new idea to a program that already works. By the end, they've used strings, functions, loops, dictionaries, sets, files and random choices, each for a real reason, and they have a game they can play and share.
 
-## Who this is for
-
-Anyone starting a course that uses Python — or anyone who wants a fast,
-practical refresher in the first weeks of term. It assumes you have never
-written a line of code. If you *have* programmed in another language, you
-can move quickly; the examples are deliberately short.
-
-## Setting up
-
-Python usually comes pre-installed on macOS and Linux. On Windows you can
-install it from [python.org](https://www.python.org/downloads/) or the
-Microsoft Store. To check that it's there, open a terminal and run:
+## What's in the folder
 
 ```
-python3 --version
+python-primer-wordle/
+├── README.md                        ← this file
+├── LICENSE
+├── session/                         ← what we build together, live
+│   ├── step01_one_guess.py          a secret word and a single guess
+│   ├── step02_letter_by_letter.py   correct / present / absent (simple rules)
+│   ├── step03_real_scoring.py       the real rules for repeated letters
+│   ├── step04_six_guesses.py        the game loop: six guesses, win or lose
+│   ├── step05_valid_guesses.py      only accept real five-letter words
+│   ├── step06_colour.py             green, yellow and grey tiles
+│   ├── step07_keyboard.py           an on-screen keyboard of used letters
+│   ├── step08_wordle.py             the finished game
+│   ├── answers.txt                  450 words the game can pick as the answer
+│   └── allowed.txt                  575 more words players may guess
+└── reference/                       ← for students to read on their own
+    ├── ref01_basics_and_io.py       variables, types, print, f-strings, string methods, input
+    ├── ref02_control_flow.py        if/elif/else, and/or/not, loops, break/continue, for-else
+    ├── ref03_functions.py           parameters, return, defaults, scope, __name__
+    ├── ref04_lists_dicts_sets.py    lists, tuples, dictionaries, sets
+    └── ref05_files_random_colour.py files, pathlib, try/except, random, ANSI colour
 ```
 
-If that prints a version number (`3.something`), you're ready. If `python3`
-isn't found, try `python` instead — on some systems that's the name.
+**Session files** are complete programs. Each one runs on its own, and each is the previous step plus one new idea. New code is marked with `---- NEW IN STEP N ----` or `CHANGED IN STEP N` comments, so students can see exactly what changed, and anyone who falls behind can jump in by opening the next file.
 
-You don't need anything else: no compiler, no project to configure. A plain
-text editor and a terminal are enough, though an editor like VS Code makes
-life nicer.
+**Reference files** are not taught during the session. They cover the Python basics the build relies on, so the session can stay focused on the game. Point students to them when a question is about syntax rather than the game ("why does `int(input())` crash when I type a word?" → ref05, section 3). Each one runs, and a few sections ask for input so students can try things.
 
-## The files
+## How to run
 
-| File | Topic | What you'll be able to do |
-|---|---|---|
-| `ex1.py` | Input and output | Read from the user and print formatted results |
-| `ex2.py` | Types, conversion, decisions | Turn text into numbers; branch with `if` |
-| `ex3.py` | Loops | Repeat work with `for` and `while`; steer with `break`/`continue` |
-| `ex4.py` | Strings | Index, slice, and walk through text by position |
-| `ex5.py` | Functions | Package logic and return a result |
-| `ex6.py` | Lists and dictionaries | Store collections and look things up by key |
-| `ex7.py` | Reading and writing files | Save data to disk and read it back into a list |
-| `ex8.py` | Classes and objects | Bundle data and behaviour together |
-| `ex9.py` | Errors and `try`/`except` | Catch bad input instead of crashing |
-| `proj.py` | Capstone project | Build a playable Wordle |
-| `words.txt` | Word list (data) | The five-letter words the capstone draws from |
-
-Work through them in order. Each example assumes the ones before it.
-
-## How to run an example
-
-From a terminal, in the folder containing the files:
+Any Python 3.8 or newer works, and nothing needs to be installed.
 
 ```
-python3 ex1.py
+python step01_one_guess.py
 ```
 
-Unlike some languages, Python has no separate compile step — you run the
-source file directly, and your latest edit takes effect the moment you save
-and re-run. (If `python3` isn't recognised, try `python ex1.py`.)
+On macOS and Linux, use `python3` if `python` isn't found. Steps 1 to 7 are single files. Step 8 also needs `answers.txt` and `allowed.txt` in the same folder, and it finds them there no matter which folder it's run from.
 
-## How to use this primer
+**Colour (steps 6 to 8).** The coloured tiles use ANSI escape codes. They work in Terminal on macOS, Windows Terminal, PowerShell, VS Code, PyCharm and Thonny. **IDLE's output window doesn't support them**, and shows text like `[30;42m` instead. Students using IDLE can either run the file from a terminal or set `USE_COLOUR = False` near the top of the file, which switches to the bracket style from steps 2 to 5.
 
-Reading code is not the same as understanding it. For each example:
+## Running the session
 
-1. Read the file and **predict what it will print**, before running it.
-2. Run it. Compare the output to your prediction.
-3. Where you were wrong, that gap is the thing worth studying.
-4. Change something — a value, a condition, a word — and predict again.
+The steps fit a 90-minute session. If time is short, steps 7 and 8 work well as take-home extensions, because step 6 already looks and plays like Wordle.
 
-Breaking the examples on purpose is encouraged. Error messages are
-information, and getting comfortable reading them early will save you more
-time than anything else here. Python's errors are shorter than most
-languages': the **last line** names the problem, and the lines above it
-point at where it happened.
+| Step | Time | The game gains... | The Python idea that makes it possible |
+|---|---|---|---|
+| 1 | 8 min | a secret word and a guess | variables, constants, `input()`, `.strip().upper()`, `==`, f-strings |
+| 2 | 12 min | a clue for every letter | `def` and `return`, lists and `.append()`, `for` with `zip()`, `in` |
+| 3 | 15 min | correct clues for repeated letters | dictionaries, `.get(key, 0)`, `range()` and indexes, two-pass algorithms |
+| 4 | 12 min | six guesses, winning and losing | the game loop, `break`, `for ... else`, a list of tuples |
+| 5 | 10 min | protection from bad guesses | `while True` validation, `continue`, `.isalpha()`, sets |
+| 6 | 10 min | coloured tiles | escape codes, a dictionary as a lookup table, `print(end="")` |
+| 7 | 13 min | a keyboard of used letters | a dictionary that grows, ranking with another dictionary, nested loops |
+| 8 | 10 min | a different word every game | files and `with open`, `pathlib`, `try/except`, `random.choice`, `__main__` |
 
-## Using modules
+### Points to slow down on
 
-Some tools aren't built into the language — you switch them on with `import`.
-The capstone starts with `import random` so it can pick a random secret word:
+- **Step 1: clean input once, at the door.** `.strip().upper()` runs as soon as the guess is read, so nothing else in the program ever worries about "print" vs " PRINT ". It's the same idea as validation in step 5: deal with messy input in one place.
+- **Step 2 ends on a bug, on purpose.** Have students type TOTAL. The simple rules mark both T's as present, which tells the player PRINT has two T's. Let them find it before you explain it.
+- **Step 3 is the heart of the primer.** Each letter of the secret word can "pay out" only once. Work TOTAL against PRINT on the board by hand, then a harder one: guess LEVEL against HELLO gives present, correct, absent, absent, present. The second pass with `unused` counts is a small, real algorithm, and it's an easy bug to miss: plenty of quick Wordle clones get repeated letters wrong.
+- **Step 4: `for ... else`.** Most students have never seen it. The `else` runs only if the loop wasn't broken out of, which is exactly "used all six guesses without winning". The step ends by showing that PRINTER crashes the program, which sets up step 5.
+- **Step 5: sets vs lists.** `"PRINT" in ALLOWED_WORDS` is instant for a set but checks every item in a list. With 100 words nobody would notice, but the real game has thousands, and the habit matters.
+- **Step 7: colours only move up.** A letter that has been green must never go back to yellow because a later guess has it in the wrong spot. The `RANK` dictionary turns "better news" into a number comparison. It's also the first time a function changes a dictionary the caller passed in, rather than returning a new one.
+- **Step 8: why `Path(__file__).parent`.** `open("answers.txt")` looks in whatever folder the command was run from, not where the script lives. This causes the most common "it works on my machine" error students will ever see. Run step 8 from a different folder to show that it still works.
 
-```
-import random
-secret = random.choice(word_list)   # one random item from a list
-roll = random.randint(1, 6)         # a random whole number from 1 to 6
-```
+### A note on the fixed word
 
-The standard library ships with dozens of these modules (`math`, `datetime`,
-and many more). `import` is simply how you turn one on.
+Steps 1 to 7 always use PRINT as the secret word, so every demonstration is predictable. A good demonstration game is SLATE (one yellow T), then TRAIN (green R, yellow T, I, N), then PRINT. Step 8 picks a random word from `answers.txt` every game.
 
-## The capstone project
+## The word lists
 
-`proj.py` is a guided scaffold for building **Wordle**: the program picks a
-secret five-letter word, the player gets six guesses, and after each guess
-the program marks which letters are correct and in place (`#`), which are in
-the word but misplaced (`?`), and which aren't in the word at all (`.`).
+`answers.txt` holds 450 common words, including plenty of programming words such as INPUT, PRINT, ARRAY, QUERY, DEBUG, TOKEN and LOGIC. `allowed.txt` holds 575 more words that players may guess but that will never be the answer, such as the popular opening guesses ADIEU, IRATE and STARE. Every answer is also an allowed guess.
 
-Each concept from the examples powers a piece of it:
+The guess list is deliberately modest, so a player will occasionally have a real word rejected. Both files are plain text with one word per line, and lines starting with `#` are ignored. Students can add words to either file without touching the code. Swapping in a full dictionary is the first stretch goal.
 
-- Input and f-strings (`ex1`) → prompt for each guess and print the feedback
-- Conversion and `if`/`elif`/`else` (`ex2`) → compare and branch
-- Loops, `break`/`continue` (`ex3`) → run the round and re-prompt on a bad guess
-- String indexing (`ex4`) → compare the guess and the secret letter by letter
-- Functions that return a value (`ex5`) → the scoring function
-- Lists, dicts, and the `.get()` counting pattern (`ex6`) → counting the secret's letters
-- Reading a file into a list (`ex7`) → loading the word list from `words.txt`
-- Classes (`ex8`) → the `Game` object that tracks the round
-- `try`/`except` (`ex9`) → a guess prompt that won't crash on odd input
+## Stretch goals for students
 
-The word list lives in `words.txt` — one word per line, currently a few
-hundred five-letter words — and `proj.py` reads it in at startup, so growing
-or swapping the vocabulary is just editing a text file. The scaffold hands you the game loop and the `Game` class already written, so
-you can concentrate on the interesting part: the scoring function. The tricky
-bit — handling repeated letters so you never light up more copies of a letter
-than the secret actually contains — is spelled out as a two-pass hint in the
-file. Build one piece at a time, running after each.
+These are listed roughly from easiest to hardest.
 
-## Errors you will probably hit
-
-**`IndentationError`** — Python groups code by indentation. Every line inside
-an `if`, loop, function, or class must be indented by the same amount. Mixing
-tabs and spaces triggers this too; pick one (spaces) and stick with it.
-
-**`TypeError: can only concatenate str (not "int") to str`** — you're mixing
-text and numbers, almost always because `input()` handed you a string.
-Convert it with `int(...)`, or build the message with an f-string. (This is
-the `ex2` lesson.)
-
-**`NameError: name 'x' is not defined`** — a typo in a variable name, or you
-used it before creating it. Python is case-sensitive, so `Guess` and `guess`
-are two different names.
-
-**`IndexError: string index out of range`** — you asked for a position that
-doesn't exist, e.g. `word[5]` on a five-letter word (its positions are 0–4).
-
-Some errors are bugs to fix; others — like a user typing letters where you
-expected a number — you can't prevent. For those, `ex9` shows how to catch the
-error with `try`/`except` so the program recovers instead of crashing.
-
-## Getting help
-
-Bring your code — working or broken — to a Coding and Programming (C&P)
-appointment or drop-in. Book at [booking link] or email [contact email].
-Drop-in times for [term] are posted at [link].
-
-## About
-
-This primer is part of the Coding and Programming (C&P) Primers series from
-the Teaching and Learning Centre at Ontario Tech University. Written by
-Benjamin D. Fedoruk, Subject Specialist in Mathematics and Coding &
-Programming.
+1. **A bigger dictionary.** Find a public list of five-letter English words and use it as `allowed.txt`. Then check how long `in` takes with the words in a list compared with a set, using the `time` module.
+2. **No repeated guesses.** Refuse a word the player has already tried, without using up a turn.
+3. **Hard mode.** Any letter shown green must stay in the same spot in later guesses, and any yellow letter must be used again.
+4. **A shareable result.** After a game, print the grid as coloured squares with no letters, like the real game's share text.
+5. **Saved statistics.** Keep games played, wins and the guess distribution in a file (`json` makes this easy), so the stats survive between runs.
+6. **A daily word.** Use today's date with `datetime` to pick the same answer for everyone each day.
+7. **A solver.** Write a function that, given the guesses and clues so far, lists every answer that is still possible. Then make it suggest the guess that narrows the list down the most. This is a real puzzle.
